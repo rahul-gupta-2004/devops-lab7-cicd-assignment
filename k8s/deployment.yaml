@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: <YOUR_DOCKERHUB_USER>/cicd-demo-app:latest
+          image: rahulguptatech/cicd-demo-app:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
