@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKERHUB_USER = '<YOUR_DOCKERHUB_USER>'
+        DOCKERHUB_USER = 'rahulguptatech'
         IMAGE_NAME     = 'cicd-demo-app'
         K8S_NAMESPACE  = 'cicd-demo'
     }
@@ -10,7 +10,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/<YOUR_GITHUB_USER>/k8s-cicd-assignment.git'
+                git branch: 'main', url: 'https://github.com/rahul-gupta-2004/devops-lab7-cicd-assignment.git'
             }
         }
 
@@ -34,7 +34,7 @@ pipeline {
         stage('Deploy to Kubernetes') {
             steps {
                 sh """
-                    export KUBECONFIG=/root/.kube/config
+                    export KUBECONFIG=/var/jenkins_home/.kube/config
                     kubectl create namespace ${K8S_NAMESPACE} --dry-run=client -o yaml | kubectl apply -f -
                     kubectl apply -f k8s/deployment.yaml
                     kubectl set image deployment/cicd-demo-app app=${DOCKERHUB_USER}/${IMAGE_NAME}:${env.BUILD_NUMBER} -n ${K8S_NAMESPACE}
